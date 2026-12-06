@@ -1,0 +1,27 @@
+# Съёмки с планшета (кадры комнаты) и датасет HDR-панорам — большие и личные
+/data/
+/nn/data/
+
+# Веса: в репозитории только итоговая модель, её загружает lightnet.serve
+/nn/runs/**/*.pt
+!/nn/runs/mnv3_soft/best.pt
+
+# Журналы обучения
+/nn/*.log
+
+# Личные заметки
+/docs/*.md
+/docs/image*.png
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Node и сборка
+node_modules/
+/web/dist/
+/web/.tablet-wifi
+
+# Локальные настройки
+/.claude/

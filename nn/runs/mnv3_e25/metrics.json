@@ -1,0 +1,27 @@
+{
+ "best_val": {
+  "dir_deg": 55.489479064941406,
+  "dir_within_30deg": 0.19468390941619873,
+  "irr_stops": 1.2814313173294067,
+  "irr_stops_median": 1.1107535362243652,
+  "n": 1440,
+  "n_dir": 1392,
+  "epoch": 9
+ },
+ "constant_val": {
+  "dir_deg": 74.44407653808594,
+  "dir_within_30deg": 0.17241379618644714,
+  "irr_stops": 1.9343992471694946,
+  "irr_stops_median": 1.3066236972808838,
+  "n": 1440,
+  "n_dir": 1392
+ },
+ "args": {
+  "backbone": "mobilenet_v3_large",
+  "epochs": 25,
+  "batch": 96,
+  "lr": 0.001,
+  "name": "mnv3_e25",
+  "seed": 0
+ }
+}

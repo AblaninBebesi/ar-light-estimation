@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Проверка возможностей устройства</title>
+  <link rel="stylesheet" href="./src/check/check.css">
+</head>
+<body>
+  <header>
+    <h1>Проверка возможностей устройства</h1>
+    <p id="report-status" class="muted">Отчёт ещё не отправлен</p>
+  </header>
+
+  <section id="sec-env">
+    <h2>1. Браузер и устройство</h2>
+    <p class="muted">Проверяется автоматически при открытии страницы.</p>
+    <div class="result" id="env-result">…</div>
+  </section>
+
+  <section id="sec-camera">
+    <h2>2. Камера через getUserMedia</h2>
+    <p>Что умеет камера вне AR: ручная выдержка, замочек, компенсация экспозиции, баланс белого.
+      Затем замеряем, честно ли меняется яркость кадра.</p>
+    <p class="hint">Положите планшет неподвижно, задней камерой на спокойную сцену без ярких ламп в кадре
+      (стена с мебелью, полка). Тест займёт около минуты — не трогайте планшет.</p>
+    <button id="btn-camera">Запустить тест камеры</button>
+    <video id="cam-video" playsinline muted></video>
+    <pre class="log" id="camera-log"></pre>
+    <div class="result" id="camera-result"></div>
+  </section>
+
+  <section id="sec-xr">
+    <h2>3. WebXR AR</h2>
+    <p>Какие функции AR доступны: кадры камеры, оценка света ARCore, hit-test, плоскости, глубина.</p>
+    <ol class="hint">
+      <li>Нажмите «Запустить AR» и медленно поводите планшетом: пол, стены, потолок.</li>
+      <li>Наведите кружок в центре экрана на заметную точку на полу. Когда кружок станет зелёным
+        (ARCore нашёл поверхность), нажмите «Запомнить точку».</li>
+      <li>Отойдите и посмотрите с другой стороны: красный крестик на экране и на миниатюре кадра
+        должен оставаться на той же точке.</li>
+      <li>Если миниатюра перевёрнута — нажмите «Отразить кадр», пока она не станет правильной.</li>
+      <li>Нажмите «Завершить».</li>
+    </ol>
+    <h3>Проверка масштаба рулеткой</h3>
+    <ol class="hint">
+      <li>Растяните рулетку по полу и впишите ниже расстояние, которое будете отмечать (например, 1 м).</li>
+      <li>В AR подойдите на 1–1,5 м. Наведите кружок на начало рулетки и, когда он позеленеет, нажмите
+        «Запомнить точку» (точка А), затем то же для отметки (точка Б). На экране появится отрезок с длиной.</li>
+      <li>Повторите 3–5 раз: другие места пола, другие направления, другая длина — для новой длины
+        завершите AR, поменяйте число и запустите снова. «Сбросить точки» очищает экран, измерения сохраняются.</li>
+      <li>Чтобы проверить высоту камеры: после хотя бы одной точки на полу держите планшет на известной высоте
+        (например, положите на стол) и сравните «камера над полом» в AR с рулеткой.</li>
+    </ol>
+    <label class="field">Расстояние по рулетке, м
+      <input id="ruler-real" type="number" min="0.1" step="0.01" value="1.00">
+    </label>
+    <button id="btn-xr">Запустить AR</button>
+    <div class="result" id="xr-result"></div>
+  </section>
+
+  <section id="sec-sensors">
+    <h2>4. Датчики ориентации</h2>
+    <p class="muted">Нужны для варианта Б (съёмка вне AR).</p>
+    <button id="btn-sensors">Проверить датчики</button>
+    <div class="result" id="sensors-result"></div>
+  </section>
+
+  <section id="sec-report">
+    <h2>Отчёт</h2>
+    <p class="muted">После каждого теста отчёт отправляется на ПК в <code>data/device-reports/</code>.</p>
+    <button id="btn-send">Отправить ещё раз</button>
+    <button id="btn-copy">Скопировать JSON</button>
+    <pre class="log" id="report-json"></pre>
+  </section>
+
+  <!-- Слой поверх AR (dom-overlay) -->
+  <div id="xr-overlay">
+    <canvas id="xr-marks"></canvas>
+    <div class="xr-panel">
+      <div class="xr-buttons">
+        <button id="xr-mark">Запомнить точку</button>
+        <button id="xr-reset">Сбросить точки</button>
+        <button id="xr-flip">Отразить кадр</button>
+        <button id="xr-end">Завершить</button>
+      </div>
+      <canvas id="xr-thumb"></canvas>
+      <pre id="xr-live"></pre>
+    </div>
+    <div class="xr-reticle" id="xr-reticle"></div>
+  </div>
+
+  <script type="module" src="./src/check/main.js"></script>
+</body>
+</html>

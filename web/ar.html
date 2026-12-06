@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Свет для AR: съёмка → обработка → болванки</title>
+  <link rel="stylesheet" href="./src/check/check.css">
+  <link rel="stylesheet" href="./src/capture/capture.css">
+  <link rel="stylesheet" href="./src/ar/ar.css">
+</head>
+<body>
+  <header>
+    <h1>Свет для AR</h1>
+    <p class="muted">Всё в одной AR-сессии: съёмка комнаты → обработка на ПК (около минуты) → болванки при найденном свете.</p>
+  </header>
+
+  <section>
+    <h2>Как пользоваться</h2>
+    <ol class="hint">
+      <li>Встаньте посреди комнаты, держите планшет горизонтально, наведите кружок на пол, пока он не найдётся.</li>
+      <li>Медленно поворачивайте планшет вокруг себя: по горизонту, потом выше (потолок и лампы), потом ниже. Около минуты.</li>
+      <li>Нажмите «Готово — обработать» и подождите около минуты, не выходя из AR. Можно опустить планшет.</li>
+      <li>Наведите белый круг на пол и коснитесь экрана — появятся болванки. Сравните режимы света. Жёлтые маркеры —
+        где программа нашла лампы: они должны «сидеть» на настоящих лампах.</li>
+    </ol>
+    <label class="field">Место (латиницей, id) <input id="room" type="text" value="komnata" maxlength="40" list="places-list"></label>
+    <datalist id="places-list"></datalist>
+    <label class="field">Высота потолка, м <input id="ceiling" type="number" min="2" max="5" step="0.05" value="2.70"></label>
+    <fieldset class="field">
+      <legend><label><input id="save-lib" type="checkbox" checked> Сохранить в библиотеку как вариант освещения</label></legend>
+      <label>Время <select id="tag-time"><option value="morning">утро</option><option value="day" selected>день</option><option value="evening">вечер</option><option value="night">ночь</option></select></label>
+      <label>Погода <select id="tag-weather"><option value="">—</option><option value="sunny">солнце</option><option value="cloudy">пасмурно</option><option value="dusk">сумерки</option></select></label>
+      <label>Лампы <select id="tag-lamps"><option value="off">выключены</option><option value="on">включены</option></select></label>
+      <label>Подпись <input id="tag-label" type="text" maxlength="60" placeholder="по умолчанию — из полей выше"></label>
+    </fieldset>
+    <button id="btn-start">Начать съёмку</button>
+    <div id="result"></div>
+  </section>
+
+  <section>
+    <h2>Из библиотеки — без съёмки</h2>
+    <p class="hint">Свет берётся из сохранённой панорамы. Встаньте на ту же точку, где снимали, нажмите «Я на месте съёмки»
+      и поводите планшетом по сторонам — по совпадению с панорамой найдётся поворот. Привязывайтесь по варианту,
+      похожему на текущее освещение; показывать потом можно любой вариант этого места.</p>
+    <label class="field">Место <select id="lib-place"></select></label>
+    <label class="field">Привязаться по варианту <select id="lib-variant"></select></label>
+    <p class="hint" id="lib-hint"></p>
+    <button id="btn-lib">Открыть в AR</button>
+  </section>
+
+  <section>
+    <h2>Нейросеть — свет по одному кадру</h2>
+    <p class="hint">Без съёмки и без панорамы: 2–3 раза в секунду кадр камеры уходит на ноутбук, обученная модель
+      (nn/, проект по нейросетям) угадывает по нему фон и главный источник, и кресла сразу освещаются этим светом.
+      Держите планшет горизонтально — на таких кадрах модель училась. Первый ответ — около 5 с (модель загружается).</p>
+    <button id="btn-nn-start">Открыть в AR (нейросеть)</button>
+  </section>
+
+  <div id="overlay">
+    <!-- съёмка -->
+    <div class="cap-panel" id="cap-panel">
+      <canvas id="cov"></canvas>
+      <div id="status"></div>
+      <div class="cap-buttons">
+        <button id="btn-pause">Пауза</button>
+        <button id="btn-done">Готово — обработать</button>
+      </div>
+    </div>
+    <div class="cap-reticle" id="reticle"></div>
+
+    <!-- обработка -->
+    <div class="ar-center" id="proc-panel" hidden>
+      <h3 id="proc-title">Обработка на ПК…</h3>
+      <div class="ar-progress"><div id="proc-bar"></div></div>
+      <div id="proc-stage"></div>
+      <pre id="proc-log"></pre>
+      <p class="hint">Можно опустить планшет, но не выходите из AR.</p>
+    </div>
+
+    <!-- просмотр -->
+    <div class="ar-view" id="view-panel" hidden>
+      <div class="ar-modes">
+        <button data-mode="ours" class="active">Наш свет</button>
+        <button data-mode="arcore">ARCore</button>
+        <button data-mode="default">По умолчанию</button>
+      </div>
+      <div class="ar-modes">
+        <button id="btn-markers" class="active">Маркеры ламп</button>
+        <button id="btn-here">Я на месте съёмки</button>
+        <button id="btn-nn-freeze" hidden>Заморозить свет</button>
+        <button id="btn-clear">Убрать болванки</button>
+        <button id="btn-exit">Выход</button>
+      </div>
+      <div class="ar-modes" id="variant-row" hidden>
+        Освещение: <select id="variant-sel"></select>
+      </div>
+      <div id="view-info"></div>
+    </div>
+
+    <div id="warning"></div>
+  </div>
+
+  <script type="module" src="./src/ar/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Съёмка окружения</title>
+  <link rel="stylesheet" href="./src/check/check.css">
+  <link rel="stylesheet" href="./src/capture/capture.css">
+</head>
+<body>
+  <header>
+    <h1>Съёмка окружения</h1>
+    <p class="muted">Этап 1: кадры камеры с позами ARCore → <code>data/sessions/</code> на ПК.</p>
+  </header>
+
+  <section>
+    <h2>Как снимать</h2>
+    <ol class="hint">
+      <li>Встаньте посреди комнаты и включите свет так, как он обычно горит.</li>
+      <li>Держите планшет горизонтально.</li>
+      <li>Сначала наведите кружок в центре экрана на пол, пока строка «Пол» не покажет, что он найден.</li>
+      <li>Медленно поворачивайте планшет вокруг себя: сначала по горизонту, потом выше — потолок и лампы,
+        потом ниже — пол. Старайтесь, чтобы планшет оставался на одном месте: поворачивайтесь вокруг него.</li>
+      <li>Следите за картой: красное — ещё не снято, зелёное — снято. Особенно важен потолок с лампами.</li>
+      <li>Около минуты обычно хватает. Нажмите «Завершить» и дождитесь надписи «Сохранено».</li>
+    </ol>
+    <label class="field">Название комнаты
+      <input id="room" type="text" value="komnata" maxlength="40">
+    </label>
+    <button id="btn-start">Начать съёмку</button>
+    <div id="result"></div>
+  </section>
+
+  <div id="overlay">
+    <div class="cap-panel">
+      <canvas id="cov"></canvas>
+      <div id="status"></div>
+      <div class="cap-buttons">
+        <button id="btn-pause">Пауза</button>
+        <button id="btn-finish">Завершить</button>
+      </div>
+    </div>
+    <div id="warning"></div>
+    <div class="cap-reticle" id="reticle"></div>
+  </div>
+
+  <script type="module" src="./src/capture/main.js"></script>
+</body>
+</html>

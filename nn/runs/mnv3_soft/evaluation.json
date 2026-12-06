@@ -1,0 +1,94 @@
+{
+ "test": {
+  "dir_deg": 56.203067779541016,
+  "dir_deg_in_view": 28.603267669677734,
+  "dir_deg_out_of_view": 58.097137451171875,
+  "share_in_view": 0.08092948794364929,
+  "dir_within_30deg": 0.23237179219722748,
+  "irr_stops": 1.1076860427856445,
+  "irr_stops_median": 0.9783210754394531,
+  "n": 1440,
+  "n_dir": 1248
+ },
+ "test_constant": {
+  "dir_deg": 72.9574966430664,
+  "dir_deg_in_view": 81.23512268066406,
+  "dir_deg_out_of_view": 72.70030212402344,
+  "share_in_view": 0.08092948794364929,
+  "dir_within_30deg": 0.03846153989434242,
+  "irr_stops": 1.5829476118087769,
+  "irr_stops_median": 1.3458383083343506,
+  "n": 1440,
+  "n_dir": 1248
+ },
+ "real_summary": {
+  "dir_model_deg": 60.815076026978815,
+  "dir_arcore_deg": 54.067792129717425,
+  "shape_model": 0.943236392494757,
+  "shape_arcore": 0.9799949986700202,
+  "abs_model": 1.4519097556383296,
+  "bias_model": -0.8881866012610392
+ },
+ "real_sessions": [
+  {
+   "session": "2026-11-28_13-52_komnata",
+   "frames": 93,
+   "dir_model_deg": 46.76893730610569,
+   "dir_arcore_deg": 60.77964101145305,
+   "shape_model": 1.2722993074918545,
+   "shape_arcore": 1.2747706601059452,
+   "abs_model": 1.9396020603830142,
+   "bias_model": -1.3255586822100451
+  },
+  {
+   "session": "2026-11-28_17-05_komnata",
+   "frames": 116,
+   "dir_model_deg": 69.05952326536499,
+   "dir_arcore_deg": 73.89518245473066,
+   "shape_model": 0.7252047241877688,
+   "shape_arcore": 0.7983395665334165,
+   "abs_model": 1.500177923785147,
+   "bias_model": -1.14957993231093
+  },
+  {
+   "session": "2026-11-28_18-09_komnata",
+   "frames": 106,
+   "dir_model_deg": 85.23202470290782,
+   "dir_arcore_deg": 57.61510062605471,
+   "shape_model": 0.48374792882515594,
+   "shape_arcore": 0.6126709286616536,
+   "abs_model": 1.6115840893705289,
+   "bias_model": -1.302599077227703
+  },
+  {
+   "session": "2026-11-29_19-17_komnata",
+   "frames": 88,
+   "dir_model_deg": 63.82596328293744,
+   "dir_arcore_deg": 60.03925460281674,
+   "shape_model": 1.1380896771733693,
+   "shape_arcore": 1.2305339529613555,
+   "abs_model": 1.2944738546504373,
+   "bias_model": -0.7660527205171295
+  },
+  {
+   "session": "2026-11-27_22-44_komnata",
+   "frames": 105,
+   "dir_model_deg": 48.821343569483545,
+   "dir_arcore_deg": 50.619206242381125,
+   "shape_model": 0.8863853287871608,
+   "shape_arcore": 0.8733409264939502,
+   "abs_model": 0.9545258658752402,
+   "bias_model": -0.318781300868294
+  },
+  {
+   "session": "2026-11-28_18-31_komnata",
+   "frames": 129,
+   "dir_model_deg": 47.37257250199428,
+   "dir_arcore_deg": 34.95742142175525,
+   "shape_model": 1.2660009073443013,
+   "shape_arcore": 1.1086717194013034,
+   "abs_model": 1.657989871700732,
+   "bias_model": -0.9075392761822006
+  }
+ ]
+}
